@@ -24,6 +24,7 @@ internal data class RecurringRow(
     val anchorDate: String,
     val accountId: String?,
     val categoryId: String?,
+    val merchantKey: String?,
     val updatedAt: Long,
     val deletedAt: Long?,
 ) : Row
@@ -38,6 +39,7 @@ internal fun Recurring.toRow() = RecurringRow(
     anchorDate = anchorDate.toColumn(),
     accountId = accountId,
     categoryId = categoryId,
+    merchantKey = merchantKey,
     updatedAt = updatedAt.toColumn(),
     deletedAt = deletedAt?.toColumn(),
 )
@@ -51,6 +53,7 @@ internal fun RecurringRow.toModel() = Recurring(
     anchorDate = anchorDate.toLocalDate(),
     accountId = accountId,
     categoryId = categoryId,
+    merchantKey = merchantKey,
     updatedAt = updatedAt.toInstant(),
     deletedAt = deletedAt?.toInstant(),
 )

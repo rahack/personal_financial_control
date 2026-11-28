@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "4debf85c6b0f7a90de1c152501525be2",
+    "identityHash": "9d4636cce9b90aee05c049400866da18",
     "entities": [
       {
         "tableName": "account",
@@ -451,7 +451,7 @@
       },
       {
         "tableName": "recurring",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `kind` TEXT NOT NULL, `amountMinor` INTEGER NOT NULL, `currency` TEXT NOT NULL, `period` TEXT NOT NULL, `anchorDate` TEXT NOT NULL, `accountId` TEXT, `categoryId` TEXT, `updatedAt` INTEGER NOT NULL, `deletedAt` INTEGER, PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `kind` TEXT NOT NULL, `amountMinor` INTEGER NOT NULL, `currency` TEXT NOT NULL, `period` TEXT NOT NULL, `anchorDate` TEXT NOT NULL, `accountId` TEXT, `categoryId` TEXT, `merchantKey` TEXT, `updatedAt` INTEGER NOT NULL, `deletedAt` INTEGER, PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -503,6 +503,11 @@
           {
             "fieldPath": "categoryId",
             "columnName": "categoryId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "merchantKey",
+            "columnName": "merchantKey",
             "affinity": "TEXT"
           },
           {
@@ -747,7 +752,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4debf85c6b0f7a90de1c152501525be2')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9d4636cce9b90aee05c049400866da18')"
     ]
   }
 }

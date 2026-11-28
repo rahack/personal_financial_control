@@ -110,6 +110,7 @@ class RoundTripTest {
             anchorDate = LocalDate(2026, Month.OCTOBER, 10),
             accountId = "card",
             categoryId = "default.salary",
+            merchantKey = "ооо ромашка",
             updatedAt = t0,
         )
         val paid = RecurringFulfillment("paid", recurringId = "salary", dueDate = LocalDate(2026, Month.NOVEMBER, 10), operationId = "op", updatedAt = t0)

@@ -22,6 +22,7 @@ enum class RecurringPeriod(val unit: DateTimeUnit.DateBased) {
 /**
  * Регулярный платёж или доход (R15): аренда, связь, подписка, аванс, зарплата.
  * Даты повторяются с периодом [period] от даты отсчёта [anchorDate] — дня, когда запись была или будет.
+ * [merchantKey] — ключ магазина или получателя (KTD10); без него операция связывается с записью по категории (KTD9).
  */
 data class Recurring(
     override val id: String,
@@ -32,6 +33,7 @@ data class Recurring(
     val anchorDate: LocalDate,
     val accountId: String? = null,
     val categoryId: String? = null,
+    val merchantKey: String? = null,
     override val updatedAt: Instant,
     override val deletedAt: Instant? = null,
 ) : SyncedEntity {
