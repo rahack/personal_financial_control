@@ -2,4 +2,20 @@
 <resources>
     <!-- Рабочее название до решения Q3. -->
     <string name="app_name">Финансы</string>
+
+    <string name="tab_home">Главная</string>
+    <string name="tab_operations">Операции</string>
+    <string name="tab_analysis">Анализ</string>
+
+    <string name="add_operation">Добавить операцию</string>
+    <string name="input_title">Новая операция</string>
+
+    <string name="profile">Профиль</string>
+    <string name="back">Назад</string>
+    <string name="close">Закрыть</string>
+
+    <string name="appearance">Внешний вид</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
 </resources>

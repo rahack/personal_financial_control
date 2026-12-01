@@ -23,7 +23,8 @@ kotlin {
         commonMain.dependencies {
             api(libs.kotlinx.datetime)
             api(libs.kotlinx.coroutines.core)
-            implementation(libs.room.runtime)
+            // AppDatabase и построитель базы — часть публичного API модуля, поэтому Room виден приложению.
+            api(libs.room.runtime)
             implementation(libs.sqlite.bundled)
         }
         commonTest.dependencies {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Фон окна до первого кадра Compose совпадает с фоном темы (UX §7), чтобы при запуске не мелькал чужой цвет. -->
+    <color name="window_background">#F2F3EE</color>
+
+    <style name="Theme.Pfc" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>
