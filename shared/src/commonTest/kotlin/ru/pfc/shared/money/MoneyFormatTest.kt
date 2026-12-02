@@ -51,4 +51,25 @@ class MoneyFormatTest {
     fun currencyWithoutFractionIsStoredInHundredths() {
         assertEquals("1${NBSP}500${NBSP}JPY", Money(150_000, Currency("JPY")).format())
     }
+
+    @Test
+    fun parsesWholeRublesWithOrWithoutGroupSpaces() {
+        assertEquals(Money(3_000_000), parseMoney("30000"))
+        assertEquals(Money(3_000_000), parseMoney("30 000"))
+        assertEquals(Money(3_000_000), parseMoney("30${NBSP}000"))
+        assertEquals(Money(0), parseMoney("0"))
+    }
+
+    @Test
+    fun parsesKopecksAfterCommaOrDot() {
+        assertEquals(Money(123_450), parseMoney("1234,5"))
+        assertEquals(Money(123_456), parseMoney("1234.56"))
+    }
+
+    @Test
+    fun rejectsTextThatIsNotAnAmount() {
+        listOf("", "  ", "-5", "abc", "1,2,3", "1,234", "12345678901234567890").forEach { text ->
+            assertEquals(null, parseMoney(text), "«$text»")
+        }
+    }
 }

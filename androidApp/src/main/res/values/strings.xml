@@ -18,4 +18,57 @@
     <string name="theme_system">Как в системе</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
+
+    <!-- Первый запуск (UX §4). -->
+    <string name="onboarding_welcome">Узнай, сколько можно тратить каждый день, чтобы денег хватило до зарплаты.</string>
+    <string name="onboarding_start">Начать</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_skip">Пропустить</string>
+
+    <string name="accounts_title">Где у тебя деньги?</string>
+    <string name="account_tbank">Т-Банк</string>
+    <string name="account_vtb">ВТБ</string>
+    <string name="account_ozon">Озон Банк</string>
+    <string name="account_other_bank">Другой банк</string>
+    <string name="account_cash">Наличные</string>
+    <string name="account_debit">Дебетовая</string>
+    <string name="account_credit">Кредитная</string>
+    <string name="account_balance">Остаток</string>
+    <string name="account_limit">Кредитный лимит</string>
+    <string name="account_debt">Долг по карте</string>
+    <string name="account_remove">Удалить счёт</string>
+
+    <string name="incomes_title">Когда приходят деньги?</string>
+    <string name="income_advance">Аванс</string>
+    <string name="income_salary">Зарплата</string>
+    <string name="income_new">Доход</string>
+    <string name="income_add">Добавить доход</string>
+
+    <string name="payments_title">Регулярные платежи</string>
+    <string name="payment_rent">Аренда</string>
+    <string name="payment_mobile">Связь</string>
+    <string name="payment_internet">Интернет</string>
+    <string name="payment_loan">Кредит</string>
+    <string name="payment_subscriptions">Подписки</string>
+    <string name="payment_other">Другой платёж</string>
+
+    <string name="recurring_name">Название</string>
+    <string name="recurring_amount">Сумма</string>
+    <string name="recurring_day">Число месяца</string>
+    <string name="recurring_remove">Удалить</string>
+
+    <string name="error_amount">Проверь сумму</string>
+    <string name="error_day">Число от 1 до 31</string>
+    <string name="error_name">Введи название</string>
+
+    <string name="result_title">Можно тратить сегодня</string>
+    <string name="result_until_income">До дохода %1$s, дней: %2$d</string>
+    <string name="result_until_month_end">До конца месяца, дней: %1$d</string>
+    <string name="result_on_accounts">На счетах</string>
+    <string name="result_payment">%1$s, %2$s</string>
+    <string name="result_left">Остаётся</string>
+    <string name="result_shortfall">Не хватает %1$s</string>
+    <string name="result_no_income">Доход не указан, поэтому расчёт идёт до конца месяца.</string>
+    <string name="result_add_income">Указать доход</string>
+    <string name="result_done">На главную</string>
 </resources>

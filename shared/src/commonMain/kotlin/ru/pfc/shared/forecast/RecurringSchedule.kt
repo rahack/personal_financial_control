@@ -23,6 +23,12 @@ fun Recurring.occurrences(from: LocalDate, until: LocalDate): List<LocalDate> {
 }
 
 /**
+ * Прошедшие даты записи, которые расчёт ещё вычитает как невыполненные (KTD9): не старше [GRACE_DAYS] дней, без сегодняшней.
+ * Первый запуск отмечает их выполненными: введённый остаток их уже учитывает.
+ */
+fun Recurring.overdueDates(today: LocalDate): List<LocalDate> = occurrences(today.minus(GRACE_DAYS, DateTimeUnit.DAY), today)
+
+/**
  * Ближайший доход строго после сегодняшнего дня (A4: в день дохода период идёт до следующего).
  * Доход, уже связанный с операцией, считается полученным: берётся следующий (KTD9).
  */

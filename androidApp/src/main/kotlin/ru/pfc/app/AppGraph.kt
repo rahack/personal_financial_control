@@ -8,9 +8,11 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.runBlocking
 import ru.pfc.app.ui.theme.ThemeSetting
@@ -20,6 +22,7 @@ import ru.pfc.shared.data.buildAppDatabase
 import ru.pfc.shared.data.databaseBuilder
 import ru.pfc.shared.data.repository.AccountRepository
 import ru.pfc.shared.data.repository.CategoryRepository
+import ru.pfc.shared.data.repository.FirstRunRepository
 import ru.pfc.shared.data.repository.OperationRepository
 import ru.pfc.shared.data.repository.PlanningRepository
 import ru.pfc.shared.data.repository.SkippedRowLogger
@@ -36,7 +39,7 @@ private val Context.settingsStore by preferencesDataStore(
  * Зависимости приложения, собранные вручную (KTD5). Экраны, служба уведомлений и фоновые задачи берут отсюда
  * одни и те же экземпляры. База открывается при первом обращении.
  */
-class AppGraph(context: Context) {
+open class AppGraph(context: Context) {
     private val appContext = context.applicationContext
 
     val clock: AppClock = SystemAppClock
@@ -49,6 +52,10 @@ class AppGraph(context: Context) {
     val operations by lazy { OperationRepository(database, skippedRowLogger) }
     val categories by lazy { CategoryRepository(database, skippedRowLogger) }
     val planning by lazy { PlanningRepository(database, skippedRowLogger) }
+    val firstRun by lazy { FirstRunRepository(database) }
+
+    /** Есть ли счета: без них приложение открывается первым запуском (U6). */
+    open val hasAccounts: Flow<Boolean> get() = accounts.observeAccounts().map { it.isNotEmpty() }
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
